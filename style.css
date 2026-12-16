@@ -14,10 +14,10 @@ body {
   position: absolute;
   top: 14px;
   left: 14px;
-  width: 285px;
+  width: 295px;
   max-height: 94vh;
   overflow-y: auto;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(10px);
   color: #f8fafc;
   padding: 14px 16px;
@@ -25,6 +25,15 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
   z-index: 10;
+}
+
+.panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-body::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
 }
 
 .panel-header {
@@ -64,6 +73,7 @@ body {
 .control-group {
   margin-bottom: 11px;
 }
+
 .control-label {
   display: flex;
   justify-content: space-between;
@@ -72,6 +82,12 @@ body {
   color: #cbd5e1;
   margin-bottom: 5px;
   text-transform: capitalize;
+}
+
+.helper-note {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 7px;
 }
 
 .badge-value {
@@ -97,8 +113,7 @@ body {
 
 button,
 select,
-input[type="range"],
-input[type="file"] {
+input[type="range"] {
   width: 100%;
   border-radius: 6px;
   border: none;
@@ -114,16 +129,17 @@ input[type="file"] {
   transition: background 0.2s;
 }
 
-.btn-action:hover {
+.btn-action:hover,
+.btn-action.active {
   background: #0284c7;
+  color: #ffffff;
 }
 
 #btn-theme {
-  padding: 8px;
+  padding: 7px 6px;
   background: #facc15;
   color: #0f172a;
   font-weight: 700;
-  text-transform: capitalize;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -133,56 +149,92 @@ input[type="file"] {
   color: #ffffff;
 }
 
-.btn-reset {
-  padding: 7px;
-  background: #475569;
-  color: #f8fafc;
-  cursor: pointer;
-}
-
-.btn-reset:hover {
-  background: #64748b;
-}
-
-.color-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-input[type="color"] {
-  width: 44px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid #475569;
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.color-hex {
-  font-family: monospace;
-  font-size: 12px;
-  color: #e2e8f0;
-}
-
 select {
   padding: 7px 8px;
   background: #1e293b;
   color: #f8fafc;
   border: 1px solid #475569;
+  cursor: pointer;
 }
 
-input[type="file"] {
-  background: #1e293b;
-  color: #cbd5e1;
-  padding: 5px;
-  font-size: 11px;
-  border: 1px dashed #475569;
+input[type="range"] {
+  accent-color: #0ea5e9;
+  cursor: pointer;
 }
 
 hr {
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   margin: 11px 0;
+}
+
+/* Accordion Kontrol Per Objek */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.accordion-item {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.accordion-item.open {
+  border: 1.5px solid #38bdf8;
+  background: rgba(2, 132, 199, 0.12);
+}
+
+.accordion-header {
+  background: transparent;
+  color: #f8fafc;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion-item.open .accordion-header {
+  color: #38bdf8;
+}
+
+.accordion-body {
+  display: none;
+  padding: 4px 10px 10px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+.slider-field {
+  margin-top: 7px;
+}
+
+.slider-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+
+.btn-reset {
+  margin-top: 9px;
+  padding: 6px;
+  background: #475569;
+  color: #f8fafc;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: #0284c7;
 }
