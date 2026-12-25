@@ -46,7 +46,7 @@ scene.add(mainLight);
 const standingLampLight = new THREE.PointLight(0xffedd5, 0, 5);
 const pendantLampLight = new THREE.PointLight(0xfef3c7, 0, 6);
 
-// 5. Tekstur Prosedural 
+// 5. Tekstur Prosedural
 function buatTeksturLantai() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -197,7 +197,10 @@ const pintu = new THREE.Mesh(
 pintu.position.set(-1.65, 1.075, -2.47);
 scene.add(pintu);
 
-// Jendela
+// Jendela (dikelompokkan agar bisa disembunyikan pada tampak depan)
+const jendelaGroup = new THREE.Group();
+scene.add(jendelaGroup);
+
 const matJendela = new THREE.MeshBasicMaterial({ map: texJendelaSiang });
 [-1.35, 1.35].forEach((wx) => {
   const bingkai = new THREE.Mesh(
@@ -205,12 +208,12 @@ const matJendela = new THREE.MeshBasicMaterial({ map: texJendelaSiang });
     new THREE.MeshStandardMaterial({ color: 0x334155 })
   );
   bingkai.position.set(wx, 1.55, 2.47);
-  scene.add(bingkai);
+  jendelaGroup.add(bingkai);
 
   const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.32), matJendela);
   kaca.position.set(wx, 1.55, 2.435);
   kaca.rotation.y = Math.PI;
-  scene.add(kaca);
+  jendelaGroup.add(kaca);
 });
 
 // Bingkai Foto Kelompok
@@ -549,6 +552,7 @@ const btnTop = document.getElementById('btn-top');
 function setActivePov(btn) {
   [btn3d, btnFront, btnTop].forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
+  jendelaGroup.visible = btn !== btnFront;
 }
 
 btn3d.addEventListener('click', () => {
