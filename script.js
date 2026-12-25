@@ -46,7 +46,7 @@ scene.add(mainLight);
 const standingLampLight = new THREE.PointLight(0xffedd5, 0, 5);
 const pendantLampLight = new THREE.PointLight(0xfef3c7, 0, 6);
 
-// 5. Tekstur Prosedural & Foto kelompok-k.png
+// 5. Tekstur Prosedural & Foto kelompok
 function buatTeksturLantai() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -143,3 +143,67 @@ function buatFallbackFoto() {
   return tex;
 }
 
+// Pintu
+const pintu = new THREE.Mesh(
+  new THREE.BoxGeometry(0.95, 2.15, 0.06),
+  new THREE.MeshStandardMaterial({ color: 0x78553a, roughness: 0.7 })
+);
+pintu.position.set(-1.65, 1.075, -2.47);
+scene.add(pintu);
+
+// Jendela
+const matJendela = new THREE.MeshBasicMaterial({ map: texJendelaSiang });
+[-1.35, 1.35].forEach((wx) => {
+  const bingkai = new THREE.Mesh(
+    new THREE.BoxGeometry(1.22, 1.42, 0.06),
+    new THREE.MeshStandardMaterial({ color: 0x334155 })
+  );
+  bingkai.position.set(wx, 1.55, 2.47);
+  scene.add(bingkai);
+
+  const kaca = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.32), matJendela);
+  kaca.position.set(wx, 1.55, 2.435);
+  kaca.rotation.y = Math.PI;
+  scene.add(kaca);
+});
+
+// Bingkai Foto Kelompok (Panggil langsung file kelompok-k.png)
+const bingkaiFoto = new THREE.Mesh(
+  new THREE.BoxGeometry(0.06, 1.02, 1.48),
+  new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
+);
+bingkaiFoto.position.set(2.97, 1.65, -0.45);
+scene.add(bingkaiFoto);
+
+const fotoMat = new THREE.MeshBasicMaterial({ map: buatFallbackFoto() });
+new THREE.TextureLoader().load('kelompok-k.png', (tex) => {
+  tex.colorSpace = THREE.SRGBColorSpace;
+  fotoMat.map = tex;
+  fotoMat.needsUpdate = true;
+});
+
+const kanvasFoto = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.92), fotoMat);
+kanvasFoto.position.set(2.935, 1.65, -0.45);
+kanvasFoto.rotation.y = -Math.PI / 2;
+scene.add(kanvasFoto);
+
+// 7. 6 Objek Furnitur Ruang Tamu
+const objects = {};
+const initialStates = {};
+
+function registerObject(id, label, group) {
+  group.traverse((child) => {
+    if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+      child.userData.objectId = id;
+    }
+  });
+  scene.add(group);
+  objects[id] = { id, label, group };
+  initialStates[id] = {
+    pos: group.position.clone(),
+    rotY: group.rotation.y,
+    scale: group.scale.x
+  };
+}
